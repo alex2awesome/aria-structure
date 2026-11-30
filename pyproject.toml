@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aria-structure"
+version = "0.1.0"
+description = "Steering the Aria piano model to develop a player's interruption and return to the theme"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+authors = [
+  {name = "Dario Soatto"},
+  {name = "Alexander Spangher"},
+  {name = "Matthew Caren"},
+  {name = "Judy Fan"},
+  {name = "Diyi Yang"},
+]
+dependencies = [
+  "aria @ git+https://github.com/EleutherAI/aria.git@c2f67bc90b49335543c0249fe00fb84a9337faf8",
+  "torch>=2.3",
+  "pretty_midi",
+  "numpy",
+  "scipy",
+  "safetensors",
+  "huggingface_hub",
+]
+
+[tool.setuptools]
+packages = ["aria_structure"]
