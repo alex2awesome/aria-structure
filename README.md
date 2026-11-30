@@ -8,6 +8,15 @@ A player performs a theme **A** on the piano and the model continues it. The pla
 2. **Classifier-free guidance (CFG)**: mix a theme-conditioned and an interruption-conditioned logit stream, with the mixing weight following a schedule.
 3. **Fine-tuning on mined interruptions**: train Aria on real performances that have been cut to look like a player interrupting.
 
+<p align="center">
+  <img src="assets/figure1.png" alt="Three approaches to real-time A-B-A generation: heuristic cut-and-paste, classifier-free guidance, and fine-tuning on synthetic interruption data" width="720">
+</p>
+
+**Figure 1 (from the paper).** Three approaches to real-time A-B-A generation. The user plays theme A and the model continues it. The user then interrupts with theme B, and the approaches differ in what happens next.
+- **(1) Context surgery**, shown here in its cut-and-paste form: the model continues from B alone for a random number of measures, then theme A is spliced back in verbatim. The variant evaluated in the paper and implemented here, `snip`, is its mirror image: it deletes B from the model's context.
+- **(2) Classifier-free guidance:** the next-token logits are interpolated between the B-continuation context and the theme-A context. The guidance weight γ(t) rises on a schedule, so generation is steered progressively back to A.
+- **(3) Fine-tuning:** sections of existing MIDI performances are tagged, and the first A-section is truncated so that B₁ arrives early, like a player interruption. Aria is then fine-tuned on the resulting sequences.
+
 | | |
 |---|---|
 | Listen | [`samples/`](samples/): the top-rated takes from the paper, as MP3 and MIDI |
